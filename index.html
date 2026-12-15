@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./memo-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./memo-192.png">
   <title>Memo · 问题备忘录</title>
 </head>
 <body>
@@ -39,7 +43,7 @@ const save=()=>{try{localStorage.setItem(key,JSON.stringify(items));storageOk=tr
 const tagsOf=s=>[...new Set(s.split(/[,，、;；\n]+/).map(x=>x.trim().replace(/^#/,'')).filter(Boolean))];
 const tone=t=>[...t].reduce((n,c)=>n+c.charCodeAt(0),0)%5;
 root.innerHTML=`<div class="memo-shell">
-<header class="memo-head"><div class="memo-brand"><div class="memo-logo">${icon('logo',24)}</div><div><h1>Memo<span style="color:#6366f1">.</span></h1><p class="memo-muted">记录问题，让每件事都有着落。</p></div></div><div class="memo-muted">个人工作空间</div></header>
+<header class="memo-head"><div class="memo-brand"><div class="memo-logo">${icon('logo',24)}</div><div><h1>Memo<span style="color:#6366f1">.</span></h1><p class="memo-muted">记录问题，让每件事都有着落。</p></div></div><button id="memo-install" class="memo-secondary" type="button" hidden>安装应用</button></header>
 <div class="memo-stats"><div class="memo-stat"><span class="memo-muted">全部备忘</span><div class="memo-number" id="memo-total">0</div></div><div class="memo-stat"><span class="memo-muted">待解决</span><div class="memo-number" style="color:#c68b31" id="memo-pending-count">0</div></div><div class="memo-stat"><span class="memo-muted">已解决</span><div class="memo-number" style="color:#16956c" id="memo-done-count">0</div></div></div>
 <div class="memo-composer"><textarea id="memo-new" placeholder="有什么问题需要记录？" aria-label="备忘内容"></textarea><div class="memo-compose-bottom"><span style="color:#a0a7b4;font-size:18px">#</span><input id="memo-tags" class="memo-taginput" placeholder="添加标签，多个标签用逗号分隔" aria-label="标签"><button id="memo-add" class="memo-primary">${icon('plus')} 添加备忘</button></div></div>
 <div class="memo-search">${icon('search',19)}<input id="memo-search" placeholder="搜索备忘内容或标签..." aria-label="搜索备忘"><button id="memo-clear" class="memo-icon" title="清除搜索" style="visibility:hidden">${icon('close')}</button></div>
@@ -87,6 +91,41 @@ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
 $('export').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.href=url;a.download='memo-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const list=JSON.parse(await f.text());if(!Array.isArray(list)||!list.every(x=>x&&typeof x.text==='string'&&Array.isArray(x.tags)&&x.tags.every(t=>typeof t==='string')))throw Error();const ids=new Set(items.map(x=>x.id));let n=0;for(const x of list){if(ids.has(x.id))continue;const id=typeof x.id==='string'&&x.id?x.id:uid();items.push({id,text:x.text,tags:x.tags,done:!!x.done,created:Number(x.created)||Date.now(),completed:Number(x.completed)||0});ids.add(id);n++}save();render(true);notify('已导入 '+n+' 条备忘')}catch(err){notify('导入失败，请选择有效的 JSON 备份')}e.target.value=''};
 render();
+})();
+</script>
+<script>
+(() => {
+  const installButton = document.getElementById('memo-install');
+  let installPrompt;
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = null;
+    installButton.hidden = true;
+    try {
+      await prompt.prompt();
+    } catch (error) {
+      console.warn('Memo installation prompt failed', error);
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('Memo offline setup failed', error);
+    });
+  }
 })();
 </script>
 </body>
