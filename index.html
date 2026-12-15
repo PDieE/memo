@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Memo · 问题备忘录</title>
+</head>
+<body>
+<div id="memo-app"></div>
+<style>
+*{box-sizing:border-box}body{margin:0}#memo-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f7f8fa;color:#20252e;min-height:650px;border-radius:15px;padding:28px 24px;font-size:14px}#memo-app button,#memo-app input,#memo-app textarea{font:inherit}#memo-app button{cursor:pointer}#memo-app button:disabled{opacity:.4;cursor:not-allowed}.memo-shell{max-width:850px;margin:auto}.memo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.memo-brand{display:flex;align-items:center;gap:12px}.memo-logo{width:44px;height:44px;display:grid;place-items:center;background:#252b35;color:white;border-radius:13px}.memo-head h1{font-size:25px;letter-spacing:-1px;margin:0;font-weight:720}.memo-muted{color:#9299a5;font-size:12px}.memo-head p{margin:5px 0 0}.memo-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}.memo-stat{background:white;border:1px solid #e8eaf0;border-radius:12px;padding:15px}.memo-number{font-size:27px;font-weight:650;letter-spacing:-1px;margin-top:7px}.memo-composer{background:#fff;border:1px solid #e4e7ed;border-radius:13px;padding:16px;margin-bottom:24px;box-shadow:0 3px 12px #25304506;transition:border-color .2s,box-shadow .2s}.memo-composer:focus-within{border-color:#a5b4fc;box-shadow:0 0 0 3px #6366f10b}.memo-composer textarea{width:100%;resize:vertical;min-height:76px;border:none;outline:none;background:white;color:#252b35;line-height:1.7;padding:3px 0}.memo-compose-bottom{border-top:1px solid #f0f1f4;padding-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.memo-taginput{border:0;outline:none;min-width:100px;flex:1;background:white;color:#444d60;font-size:12px!important}.memo-primary{border:0;border-radius:8px;background:#4f46e5;color:white;font-weight:600!important;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,transform .2s}.memo-primary:hover{background:#4338ca}.memo-primary:active{transform:scale(.96)}.memo-search{display:flex;align-items:center;gap:10px;border:1px solid #e3e6eb;background:white;padding:11px 13px;border-radius:9px;color:#9299a5}.memo-search input{flex:1;width:0;border:0;outline:none;color:#262d39;background:white}.memo-search:focus-within{border-color:#a5b4fc}.memo-filtertags{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 18px}.memo-chip{border:1px solid #e5e7ed;background:white;color:#697386;border-radius:7px;padding:5px 10px;font-size:12px!important;transition:all .2s}.memo-chip.active{background:#eeedff;color:#4f46e5;border-color:#dcd9ff}.memo-section{margin-top:23px}.memo-section-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;font-weight:650}.memo-count{background:#e9ecf1;border-radius:6px;color:#747e8e;font-size:11px;font-weight:500;padding:2px 6px}.memo-dot{width:8px;height:8px;border-radius:50%;background:#f2ad42}.memo-dot.done{background:#20a77a}.memo-list{display:flex;flex-direction:column;gap:8px}.memo-item{display:flex;gap:12px;align-items:flex-start;padding:15px;background:white;border:1px solid #e5e8ee;border-radius:11px;transition:background .2s,box-shadow .2s;overflow:hidden}.memo-item:hover{box-shadow:0 4px 14px #1b253b08}.memo-check{flex-shrink:0;width:21px;height:21px;border:1.5px solid #c9ced8;border-radius:6px;background:white;padding:0;display:grid;place-items:center;color:transparent;margin-top:1px;transition:all .2s}.memo-check:hover{border-color:#4f46e5;background:#f2f1ff}.memo-check.checked{background:#17a478;border-color:#17a478;color:white}.memo-itembody{flex:1;min-width:0}.memo-content{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.memo-item.resolved{background:#fcfdfd}.memo-item.resolved .memo-content{color:#9299a5;text-decoration:line-through;text-decoration-color:#c5cad2}.memo-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}.memo-tag{background:#eef0ff;color:#6260bf;border:0;border-radius:5px;padding:3px 8px;font-size:11px!important;line-height:1.5}.memo-tag[data-tone="1"]{background:#e7f5ef;color:#278369}.memo-tag[data-tone="2"]{background:#fff2df;color:#a57931}.memo-tag[data-tone="3"]{background:#e8f2ff;color:#4678b3}.memo-tag[data-tone="4"]{background:#faeaf3;color:#a85b88}.memo-date{font-size:11px;color:#a1a7b1;margin-left:3px}.memo-icon{width:27px;height:27px;border:0;background:transparent;color:#9da5b1;border-radius:6px;padding:4px;display:grid;place-items:center}.memo-icon:hover{background:#eff1f5;color:#454f62}.memo-icon.danger:hover{background:#fff0f0;color:#d44c4c}.memo-actions{display:flex;gap:2px}.memo-empty{padding:24px;text-align:center;color:#a0a7b4;border:1px dashed #dde1e8;border-radius:10px;font-size:13px}.memo-footer{margin-top:27px;color:#a0a7b4;display:flex;align-items:center;justify-content:space-between;font-size:11px}.memo-link{border:0;background:transparent;color:#87909e;font-size:12px!important}.memo-toast{position:sticky;bottom:8px;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:14px auto 0;padding:11px 14px;background:#252b35;color:white;border-radius:10px;box-shadow:0 5px 20px #0002;font-size:12px}.memo-toast button{border:0;background:transparent;color:#c7c5ff;font-weight:600}.memo-modal{position:fixed;inset:0;background:#20273655;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}.memo-dialog{width:440px;max-width:100%;background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 70px #0002}.memo-dialog h3{margin:0 0 17px}.memo-dialog textarea,.memo-dialog input{border:1px solid #e0e3ea;background:white;color:#262d39;border-radius:8px;width:100%;padding:10px;outline:none;margin:6px 0 15px}.memo-dialog textarea{min-height:110px;resize:vertical}.memo-dialog label{font-size:12px;color:#727c8d}.memo-dialog-actions{display:flex;justify-content:flex-end;gap:8px}.memo-secondary{background:white;border:1px solid #e0e3ea;color:#626c7e;border-radius:8px;padding:9px 15px}@media(max-width:500px){#memo-app{padding:20px 12px}.memo-stat{padding:11px}.memo-number{font-size:23px}.memo-head h1{font-size:22px}.memo-item{padding:12px;gap:9px}.memo-actions{gap:0}.memo-date{display:block}.memo-footer{flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){#memo-app *{transition:none!important}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('memo-app');
+const key='memo.issue.board.v1';
+const icons={
+logo:'<path d="M8 6h12M8 12h12M8 18h8"/><path d="m2 6 1 1 2-3m-3 8 1 1 2-3m-3 8 1 1 2-3"/>',
+search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+check:'<path d="m5 12 4 4L19 6"/>',
+edit:'<path d="m13 6 5 5M4 20l4-1L20 7a2 2 0 0 0-3-3L5 16Z"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',
+save:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8m-8 9 3 2 5-5"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+up:'<path d="M12 17V5m-5 5 5-5 5 5M4 16v4h16v-4"/>',
+chevron:'<path d="m8 10 4 4 4-4"/>'
+};
+const icon=(name,size=16)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||''}</svg>`;
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+let items=[],storageOk=true;
+try{const saved=localStorage.getItem(key);if(saved){const a=JSON.parse(saved);if(Array.isArray(a))items=a;}}catch(e){storageOk=false}
+let query='',filter='',collapsed=false,undo=null,toast='',toastTimer;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(items));storageOk=true}catch(e){storageOk=false}document.getElementById('memo-save').textContent=storageOk?'数据保存在本地':'当前环境不支持持久保存，请导出备份'};
+const tagsOf=s=>[...new Set(s.split(/[,，、;；\n]+/).map(x=>x.trim().replace(/^#/,'')).filter(Boolean))];
+const tone=t=>[...t].reduce((n,c)=>n+c.charCodeAt(0),0)%5;
+root.innerHTML=`<div class="memo-shell">
+<header class="memo-head"><div class="memo-brand"><div class="memo-logo">${icon('logo',24)}</div><div><h1>Memo<span style="color:#6366f1">.</span></h1><p class="memo-muted">记录问题，让每件事都有着落。</p></div></div><div class="memo-muted">个人工作空间</div></header>
+<div class="memo-stats"><div class="memo-stat"><span class="memo-muted">全部备忘</span><div class="memo-number" id="memo-total">0</div></div><div class="memo-stat"><span class="memo-muted">待解决</span><div class="memo-number" style="color:#c68b31" id="memo-pending-count">0</div></div><div class="memo-stat"><span class="memo-muted">已解决</span><div class="memo-number" style="color:#16956c" id="memo-done-count">0</div></div></div>
+<div class="memo-composer"><textarea id="memo-new" placeholder="有什么问题需要记录？" aria-label="备忘内容"></textarea><div class="memo-compose-bottom"><span style="color:#a0a7b4;font-size:18px">#</span><input id="memo-tags" class="memo-taginput" placeholder="添加标签，多个标签用逗号分隔" aria-label="标签"><button id="memo-add" class="memo-primary">${icon('plus')} 添加备忘</button></div></div>
+<div class="memo-search">${icon('search',19)}<input id="memo-search" placeholder="搜索备忘内容或标签..." aria-label="搜索备忘"><button id="memo-clear" class="memo-icon" title="清除搜索" style="visibility:hidden">${icon('close')}</button></div>
+<div id="memo-filters" class="memo-filtertags"></div>
+<section class="memo-section"><div class="memo-section-title"><span class="memo-dot"></span>待解决 <span id="memo-pending-badge" class="memo-count">0</span></div><div id="memo-pending" class="memo-list"></div></section>
+<section class="memo-section"><div class="memo-section-title"><span class="memo-dot done"></span>已解决 <span id="memo-done-badge" class="memo-count">0</span><span style="flex:1"></span><button id="memo-collapse" class="memo-icon" title="折叠或展开已解决">${icon('chevron')}</button></div><div id="memo-done" class="memo-list"></div></section>
+<footer class="memo-footer"><span style="display:flex;gap:5px;align-items:center">${icon('save',13)}<span id="memo-save"></span></span><div style="display:flex;gap:5px"><button id="memo-export" class="memo-link">${icon('download',13)} 导出备份</button><button id="memo-import" class="memo-link">${icon('up',13)} 导入</button></div></footer><div id="memo-toast-area" aria-live="polite"></div><input id="memo-file" type="file" accept=".json,application/json" hidden></div>`;
+const $=id=>document.getElementById('memo-'+id);
+const date=s=>new Date(s).toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});
+function render(animate=false,moved=null){
+ const before=new Map([...root.querySelectorAll('.memo-item')].map(el=>[el.dataset.id,el.getBoundingClientRect()]));
+ const allTags=[...new Set(items.flatMap(x=>x.tags))];
+ if(filter&&!allTags.includes(filter))filter='';
+ $('total').textContent=items.length;$('pending-count').textContent=items.filter(x=>!x.done).length;$('done-count').textContent=items.filter(x=>x.done).length;
+ const q=query.trim().toLowerCase();
+ const matches=items.filter(x=>(!filter||x.tags.includes(filter))&&(!q||[x.text,...x.tags].join(' ').toLowerCase().includes(q)));
+ $('filters').innerHTML=allTags.length?['',...allTags].map(t=>`<button class="memo-chip ${filter===t?'active':''}" data-filter="${escape(t)}">${t?'# '+escape(t):'全部标签'}</button>`).join(''):'';
+ function fill(target,done){
+  const list=matches.filter(x=>x.done===done).sort((a,b)=>done?(b.completed||0)-(a.completed||0):b.created-a.created);
+  $(done?'done-badge':'pending-badge').textContent=list.length;
+  target.innerHTML=list.length?list.map(x=>`<article class="memo-item ${x.done?'resolved':''}" data-id="${escape(x.id)}"><button class="memo-check ${x.done?'checked':''}" data-action="toggle" aria-label="${x.done?'恢复待解决':'标记已解决'}" role="checkbox" aria-checked="${x.done}">${icon('check',15)}</button><div class="memo-itembody"><div class="memo-content">${escape(x.text)}</div><div class="memo-meta">${x.tags.map(t=>`<button class="memo-tag" data-tone="${tone(t)}" data-filter="${escape(t)}"># ${escape(t)}</button>`).join('')}<span class="memo-date">${date(x.created)}</span></div></div><div class="memo-actions"><button class="memo-icon" data-action="edit" title="编辑">${icon('edit',15)}</button><button class="memo-icon danger" data-action="delete" title="删除">${icon('trash',15)}</button></div></article>`).join(''):`<div class="memo-empty">${q||filter?'没有符合条件的备忘':done?'完成的备忘会出现在这里':'暂无待解决的问题，添加一条备忘吧'}</div>`;
+ }
+ fill($('pending'),false);fill($('done'),true);
+ $('done').style.display=collapsed?'none':'flex';$('collapse').style.transform=collapsed?'rotate(-90deg)':'';
+ $('clear').style.visibility=query?'visible':'hidden';
+ if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ for(const el of root.querySelectorAll('.memo-item')){
+ const old=before.get(el.dataset.id),now=el.getBoundingClientRect();
+ if(old&&now.height){const dy=old.top-now.top,dx=old.left-now.left;if(dy||dx)el.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:el.dataset.id===moved?.7:1,zIndex:el.dataset.id===moved?2:0},{transform:'translate(0,0)',opacity:1,zIndex:0}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)'});}
+ else if(!old)el.animate([{opacity:0,transform:'translateY(-10px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:300,easing:'ease-out'});
+ }
+ }
+ $('save').textContent=storageOk?'数据保存在本地':'当前环境不支持持久保存，请导出备份';
+ }
+function notify(text,fn){undo=fn;toast=text;clearTimeout(toastTimer);$('toast-area').innerHTML=`<div class="memo-toast">${icon('check',14)}<span>${escape(text)}</span>${fn?'<button id="memo-undo">撤销</button>':''}</div>`;toastTimer=setTimeout(()=>{$('toast-area').innerHTML='';undo=null},5500)}
+function add(){const text=$('new').value.trim();if(!text){$('new').focus();return}const x={id:uid(),text,tags:tagsOf($('tags').value),done:false,created:Date.now()};items.unshift(x);$('new').value='';$('tags').value='';query='';filter='';$('search').value='';save();render(true);$('new').focus()}
+function edit(x){const modal=document.createElement('div');modal.className='memo-modal';modal.innerHTML=`<div class="memo-dialog" role="dialog" aria-modal="true" aria-label="编辑备忘"><h3>编辑备忘</h3><label>备忘内容</label><textarea id="memo-edit-text">${escape(x.text)}</textarea><label>标签</label><input id="memo-edit-tags" value="${escape(x.tags.join('，'))}"><div class="memo-dialog-actions"><button class="memo-secondary" data-modal="cancel">取消</button><button class="memo-primary" data-modal="save">保存修改</button></div></div>`;root.append(modal);modal.querySelector('textarea').focus();modal.addEventListener('click',e=>{const action=e.target.closest('button')?.dataset.modal;if(e.target===modal||action==='cancel')modal.remove();if(action==='save'){const value=$('edit-text').value.trim();if(!value){$('edit-text').focus();return}x.text=value;x.tags=tagsOf($('edit-tags').value);modal.remove();save();render(true);notify('备忘已更新')}});modal.addEventListener('keydown',e=>{if(e.key==='Escape')modal.remove()})}
+$('add').onclick=add;$('new').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();add()}});$('tags').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add()}});
+$('search').oninput=e=>{query=e.target.value;render()};$('clear').onclick=()=>{query='';$('search').value='';render();$('search').focus()};$('collapse').onclick=()=>{collapsed=!collapsed;render()};
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='memo-undo'&&undo){const fn=undo;undo=null;clearTimeout(toastTimer);$('toast-area').innerHTML='';fn();return}if(b.hasAttribute('data-filter')){const t=b.dataset.filter;filter=filter===t?'':t;render();return}const card=b.closest('.memo-item');if(!card)return;const x=items.find(x=>x.id===card.dataset.id);if(!x)return;
+ if(b.dataset.action==='toggle'){const previous=x.done,completed=x.completed;x.done=!x.done;x.completed=x.done?Date.now():0;if(x.done)collapsed=false;save();render(true,x.id);notify(x.done?'已移动到已解决':'已恢复为待解决',()=>{x.done=previous;x.completed=completed;save();render(true,x.id)})}
+ if(b.dataset.action==='edit')edit(x);
+ if(b.dataset.action==='delete'){items=items.filter(a=>a.id!==x.id);save();render(true);notify('已删除备忘',()=>{items.push(x);save();render(true)})}
+});
+$('export').onclick=()=>{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.href=url;a.download='memo-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const list=JSON.parse(await f.text());if(!Array.isArray(list)||!list.every(x=>x&&typeof x.text==='string'&&Array.isArray(x.tags)&&x.tags.every(t=>typeof t==='string')))throw Error();const ids=new Set(items.map(x=>x.id));let n=0;for(const x of list){if(ids.has(x.id))continue;const id=typeof x.id==='string'&&x.id?x.id:uid();items.push({id,text:x.text,tags:x.tags,done:!!x.done,created:Number(x.created)||Date.now(),completed:Number(x.completed)||0});ids.add(id);n++}save();render(true);notify('已导入 '+n+' 条备忘')}catch(err){notify('导入失败，请选择有效的 JSON 备份')}e.target.value=''};
+render();
+})();
+</script>
+</body>
+</html>
