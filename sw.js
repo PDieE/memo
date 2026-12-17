@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'memo-pwa:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v1';
+const cacheName = cachePrefix + 'v2';
 const home = new URL('./', scope);
 const index = new URL('index.html', scope);
 const assets = new Set(
